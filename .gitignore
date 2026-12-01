@@ -1,0 +1,11 @@
+node_modules/
+dist/
+GitHub上傳專區/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.env
+.env.*
+.vscode/
+.idea/

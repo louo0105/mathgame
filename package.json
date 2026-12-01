@@ -1,0 +1,22 @@
+{
+  "name": "minecraft-dragon-quest-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync-bank": "node scripts/build-exam-bank.mjs --force",
+    "prepare-github": "node scripts/prepare-github.mjs",
+    "start": "node start-game.mjs",
+    "predev": "node scripts/build-exam-bank.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/build-exam-bank.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
