@@ -1,210 +1,218 @@
 <!doctype html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
-    <title>麥塊勇者鬥惡龍 3D — 知識冒險與回合制RPG</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="./game.js"></script>
-    <link rel="stylesheet" crossorigin href="./game.css">
-  </head>
-  <body>
-    <div id="app">
-      <canvas id="game-canvas"></canvas>
 
-      <!-- Underwater / Harsh biome overlay tint -->
-      <div id="env-overlay"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>望嘉國小學習扶助遊戲系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
 
-      <!-- Projected 3D world labels for NPCs & signs -->
-      <div id="world-labels"></div>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
 
-      <!-- Crosshair for first-person / pointer lock -->
-      <div id="crosshair" class="hidden">+</div>
+    <!-- Underwater / Harsh biome overlay tint -->
+    <div id="env-overlay"></div>
 
-      <!-- Exploration HUD -->
-      <div id="hud" class="hidden">
-        <div id="hud-top-left">
-          <div class="dq-box hud-biome">
-            <div id="biome-name">王都阿雷夫</div>
-            <div id="biome-sub">安全區域 · 城鎮</div>
-            <div id="hud-student-badge" class="student-pill">👤 訪客模式 · 點此或按 Q 登入學生帳號</div>
-            <div id="oxygen-bar-wrap" class="hidden">
-              <span>氧氣</span>
-              <div class="bar-track"><div id="oxygen-fill"></div></div>
+    <!-- Projected 3D world labels for NPCs & signs -->
+    <div id="world-labels"></div>
+
+    <!-- Crosshair for first-person / pointer lock -->
+    <div id="crosshair" class="hidden">+</div>
+
+    <!-- Exploration HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-top-left">
+        <div class="dq-box hud-biome">
+          <div id="biome-name">舊古樓／Giring 石板聚落</div>
+          <div id="biome-sub">祖靈守護區 · 石板屋聚落</div>
+          <div id="hud-story-bar" style="font-size:12px;color:#ffd875;margin-top:3px;line-height:1.35">
+            <span id="hud-act-badge">📜 第一幕</span> · <span id="hud-omen-badge">🐦 sisi 平穩</span> · <span id="hud-weather-badge">🌤️ 晴</span>
+          </div>
+          <div id="hud-student-badge" class="student-pill">👤 訪客模式 · 點此或按 Q 登入學生帳號</div>
+          <div id="oxygen-bar-wrap" class="hidden">
+            <span>氧氣</span>
+            <div class="bar-track">
+              <div id="oxygen-fill"></div>
             </div>
           </div>
-          <div id="hud-party-mini" class="dq-box"></div>
         </div>
-
-        <div id="hud-top-right">
-          <div class="dq-box minimap-box">
-            <canvas id="minimap-canvas" width="150" height="150"></canvas>
-            <div id="coords-label">X:0 Z:0</div>
-          </div>
-          <div class="dq-box hud-stats-mini">
-            <div>💰 <span id="hud-gold">100</span> G</div>
-            <div>🔥 連對 <span id="hud-streak">0</span></div>
-            <div>💎 寶箱 <span id="hud-chests">0/18</span></div>
-          </div>
-        </div>
-
-        <div id="interaction-prompt" class="dq-box hidden">
-          按 <kbd>E</kbd> 互動
-        </div>
-
-        <div id="hud-bottom-bar">
-          <button class="dq-btn" id="btn-menu-party">🎒 裝備與夥伴 (I)</button>
-          <button class="dq-btn" id="btn-menu-map">🗺️ 世界地圖 (M)</button>
-          <button class="dq-btn" id="btn-menu-quiz">🎯 選擇弱點 (Q)</button>
-          <button class="dq-btn" id="btn-toggle-cam">🎥 視角 (V)</button>
-          <button class="dq-btn" id="btn-toggle-touch">🕹️ 觸控搖桿</button>
-          <button class="dq-btn" id="btn-toggle-sound">🔊 音效</button>
-          <button class="dq-btn" id="btn-save-game">💾 存檔</button>
-        </div>
-
-        <!-- Tablet / Touch Controls -->
-        <div id="touch-controls" class="hidden">
-          <div id="touch-joystick">
-            <div id="touch-joystick-knob"></div>
-          </div>
-          <div id="touch-actions">
-            <button class="touch-act-btn hidden" id="btn-touch-interact">💬 互動</button>
-            <button class="touch-act-btn jump" id="btn-touch-jump">⬆️ 跳躍</button>
-          </div>
-        </div>
-
-        <div id="controls-hint" class="dq-box">
-          <span><kbd>WASD</kbd> 移動</span>
-          <span><kbd>Shift</kbd> 衝刺</span>
-          <span><kbd>空白鍵</kbd> 跳躍/上浮</span>
-          <span><kbd>滑鼠拖曳</kbd>或方向鍵轉視角</span>
-          <span><kbd>E</kbd> 對話/開寶箱</span>
-        </div>
+        <div id="hud-party-mini" class="dq-box"></div>
       </div>
 
-      <!-- Toast notifications -->
-      <div id="toast-container"></div>
-
-      <!-- Floating damage numbers -->
-      <div id="floating-numbers"></div>
-
-      <!-- Battle UI Overlay -->
-      <div id="battle-ui" class="hidden">
-        <div id="battle-party-bar"></div>
-        <div id="battle-enemy-bar"></div>
-
-        <div id="battle-bottom">
-          <div id="battle-log" class="dq-box"></div>
-          <div id="battle-commands" class="dq-box hidden">
-            <div id="battle-actor-title">勇者 的行動</div>
-            <div class="cmd-grid" id="cmd-main-grid">
-              <button class="dq-cmd" data-cmd="attack">⚔️ 攻擊 (答題)</button>
-              <button class="dq-cmd" data-cmd="defend">🛡️ 防禦</button>
-              <button class="dq-cmd" data-cmd="skill">⚡ 特技 (答題)</button>
-              <button class="dq-cmd" data-cmd="spell">✨ 咒文 (答題)</button>
-              <button class="dq-cmd" data-cmd="item">🧪 道具</button>
-              <button class="dq-cmd" data-cmd="flee">💨 逃跑</button>
-            </div>
-            <div class="cmd-sub hidden" id="cmd-sub-list"></div>
+      <div id="hud-top-right">
+        <div class="dq-box minimap-box">
+          <canvas id="minimap-canvas" width="150" height="150"></canvas>
+          <div id="coords-label">X:0 Z:0</div>
+        </div>
+        <div class="dq-box hud-stats-mini">
+          <div>🐚 <span id="hud-gold">180</span> G</div>
+          <div>🔥 連對 <span id="hud-streak">0</span></div>
+          <div>💎 寶箱 <span id="hud-chests">0/18</span></div>
+          <div id="hud-res-row" style="font-size:11px;color:#dbe9ff;margin-top:2px;line-height:1.3">
+            🪨<span id="hud-res-slate">2</span> 🎍<span id="hud-res-wood">2</span> 🌾<span id="hud-res-millet">1</span> 🍖<span id="hud-res-meat">1</span>
           </div>
         </div>
       </div>
 
-      <!-- Quiz Challenge Modal -->
-      <div id="quiz-modal" class="modal-backdrop hidden">
-        <div class="dq-box quiz-card">
-          <div class="quiz-header">
-            <span id="quiz-badge" class="badge">數學</span>
-            <span id="quiz-action-label">🔥 詠唱：火焰斬</span>
-            <span id="quiz-timer-text" style="color:#4be384">∞ 不限時</span>
-          </div>
-          <div class="quiz-timer-track hidden"><div id="quiz-timer-fill"></div></div>
-          <div id="quiz-question">題目載入中...</div>
-          <div id="quiz-options"></div>
-          <div id="quiz-feedback" class="hidden"></div>
+      <div id="interaction-prompt" class="dq-box hidden">
+        按 <kbd>E</kbd> 互動
+      </div>
+
+      <div id="hud-bottom-bar">
+        <button class="dq-btn" id="btn-menu-party">🎒 裝備與夥伴 (I)</button>
+        <button class="dq-btn" id="btn-menu-tribe">🏠 部落與五年祭 (B)</button>
+        <button class="dq-btn" id="btn-menu-map">🗺️ 世界地圖 (M)</button>
+        <button class="dq-btn" id="btn-menu-quiz">🎯 選擇弱點 (Q)</button>
+        <button class="dq-btn" id="btn-toggle-cam">🎥 視角 (V)</button>
+        <button class="dq-btn" id="btn-toggle-touch">🕹️ 觸控搖桿</button>
+        <button class="dq-btn" id="btn-toggle-sound">🔊 音效</button>
+        <button class="dq-btn" id="btn-save-game">💾 存檔</button>
+      </div>
+
+      <!-- Tablet / Touch Controls -->
+      <div id="touch-controls" class="hidden">
+        <div id="touch-joystick">
+          <div id="touch-joystick-knob"></div>
+        </div>
+        <div id="touch-actions">
+          <button class="touch-act-btn hidden" id="btn-touch-interact">💬 互動</button>
+          <button class="touch-act-btn jump" id="btn-touch-jump">⬆️ 跳躍</button>
         </div>
       </div>
 
-      <!-- Generic Modal (Shop, Inn, Inventory/Party, World Map, Dialogue, Settings) -->
-      <div id="modal-overlay" class="modal-backdrop hidden">
-        <div class="dq-box modal-panel" id="modal-content"></div>
+      <div id="controls-hint" class="dq-box">
+        <span><kbd>WASD</kbd> 移動</span>
+        <span><kbd>Shift</kbd> 衝刺</span>
+        <span><kbd>空白鍵</kbd> 跳躍/上浮</span>
+        <span><kbd>滑鼠拖曳</kbd>或方向鍵轉視角</span>
+        <span><kbd>E</kbd> 對話/開寶箱</span>
       </div>
+    </div>
 
-      <!-- Title / Start Screen -->
-      <div id="title-screen">
-        <div class="dq-box title-card">
-          <div class="title-logo">⚔️ 麥塊勇者鬥惡龍 3D</div>
-          <div class="title-subtitle">Minecraft Voxel × 傳統指令式回合制 × 知識答題打怪</div>
-          <p class="title-desc">
-            探索方塊組成的廣闊世界：<strong>王都城鎮、希望草原、熱砂荒漠、古代石窟迷宮、珊瑚海淵（水下）與極寒火山絕境</strong>。<br />
-            透過<strong>練習答題</strong>發動攻擊、特技與咒文，依角色速度結算回合戰鬥，收集裝備並招募三位強力夥伴，打倒北方的暗黑龍王！
-          </p>
+    <!-- Toast notifications -->
+    <div id="toast-container"></div>
 
-          <div class="student-login-box">
-            <div style="font-weight:900;color:#f6c945;margin-bottom:6px">🎓 學生個別登入（選擇個人弱點來練習）</div>
-            <div class="student-login-row">
-              <input type="text" id="student-id-input" class="dq-input" placeholder="輸入學號／座號（例：502、503...）" />
-              <button class="dq-btn primary" id="btn-student-login">查詢我的弱點</button>
-            </div>
-            <div id="student-login-msg" class="student-msg"></div>
+    <!-- Floating damage numbers -->
+    <div id="floating-numbers"></div>
 
-            <div id="student-weakness-picker" class="weakness-picker hidden">
-              <div class="weakness-picker-head">
-                <span id="picker-summary">請勾選要練習的弱點單元：</span>
-                <div class="weakness-picker-tools">
-                  <button type="button" class="chip-btn" id="btn-title-select-all">全選</button>
-                  <button type="button" class="chip-btn" id="btn-title-select-todo">只選未完成</button>
-                  <button type="button" class="chip-btn" id="btn-title-select-none">清空</button>
-                </div>
-              </div>
-              <div id="title-weakness-list" class="weakness-checklist"></div>
-            </div>
+    <!-- Battle UI Overlay -->
+    <div id="battle-ui" class="hidden">
+      <div id="battle-party-bar"></div>
+      <div id="battle-enemy-bar"></div>
+
+      <div id="battle-bottom">
+        <div id="battle-log" class="dq-box"></div>
+        <div id="battle-commands" class="dq-box hidden">
+          <div id="battle-actor-title">勇者 的行動</div>
+          <div class="cmd-grid" id="cmd-main-grid">
+            <button class="dq-cmd" data-cmd="attack">⚔️ 攻擊 (答題)</button>
+            <button class="dq-cmd" data-cmd="defend">🛡️ 防禦</button>
+            <button class="dq-cmd" data-cmd="skill">⚡ 特技 (答題)</button>
+            <button class="dq-cmd" data-cmd="spell">✨ 咒文 (答題)</button>
+            <button class="dq-cmd" data-cmd="item">🧪 道具</button>
+            <button class="dq-cmd" data-cmd="flee">💨 逃跑</button>
           </div>
-
-          <div class="title-settings">
-            <label>
-              <span>練習題庫科目：</span>
-              <select id="start-subject">
-                <option value="weakness">🎯 個人弱點特訓（考古題系統）</option>
-                <option value="all">🌟 綜合挑戰（全科混合）</option>
-                <option value="math">🔢 數學運算與邏輯</option>
-                <option value="english">🔤 英文單字與片語</option>
-                <option value="chinese">📜 國語成語與文學</option>
-                <option value="science">🔬 自然科學常識</option>
-                <option value="geography">🌍 世界地理與歷史</option>
-              </select>
-            </label>
-            <label>
-              <span>題目難度：</span>
-              <select id="start-difficulty">
-                <option value="beginner" selected>🌱 初級（基礎觀念）</option>
-                <option value="intermediate">⚔️ 中級（標準練習）</option>
-                <option value="advanced">🔥 高級（進階挑戰）</option>
-                <option value="literacy">📖 素養題（生活應用）</option>
-                <option value="auto">🧭 隨探索區域自動調整</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="title-actions">
-            <button class="dq-btn primary hidden" id="btn-start-student">⚔️ 開始弱點冒險</button>
-            <button class="dq-btn" id="btn-new-game">👤 訪客模式一鍵開玩</button>
-            <button class="dq-btn hidden" id="btn-continue-game">📜 繼續上次冒險</button>
-          </div>
-          <div style="margin-top:10px;font-size:12px;color:#9db7f5">
-            提示：輸入座號按「查詢我的弱點」即可自由勾選要加強的單元，再按「開始弱點冒險」！
-          </div>
+          <div class="cmd-sub hidden" id="cmd-sub-list"></div>
         </div>
       </div>
     </div>
 
-  </body>
+    <!-- Quiz Challenge Modal -->
+    <div id="quiz-modal" class="modal-backdrop hidden">
+      <div class="dq-box quiz-card">
+        <div class="quiz-header">
+          <span id="quiz-badge" class="badge">數學</span>
+          <span id="quiz-action-label">🔥 詠唱：火焰斬</span>
+          <span id="quiz-timer-text" style="color:#4be384">∞ 不限時</span>
+        </div>
+        <div class="quiz-timer-track hidden">
+          <div id="quiz-timer-fill"></div>
+        </div>
+        <div id="quiz-question">題目載入中...</div>
+        <div id="quiz-options"></div>
+        <div id="quiz-feedback" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- Generic Modal (Shop, Inn, Inventory/Party, World Map, Dialogue, Settings) -->
+    <div id="modal-overlay" class="modal-backdrop hidden">
+      <div class="dq-box modal-panel" id="modal-content"></div>
+    </div>
+
+    <!-- Title / Start Screen -->
+    <div id="title-screen">
+      <div class="dq-box title-card">
+        <div class="title-logo">⛰️ 望嘉國小學習扶助遊戲系統</div>
+        <div class="title-subtitle">《聖山之裔：大武山紀元 / Kavulungan》× 個人弱點練習 RPG</div>
+        <p class="title-desc">
+          從聖山<strong>大武山（Kavulungan）神卵誕生與大洪水獻祭</strong>的序章起步，跟隨神聖獵犬<strong>奇靈（Giring）</strong>穿越<strong>迷霧古林、瓦魯斯溪蝦蟹戰場、古代祖靈石窟、聖山之巔與紅眼巴里禁地</strong>。<br />
+          透過<strong>個人弱點答題</strong>狩獵山豬、山羌、水鹿與長鬃山羊，聽<strong>占卜鳥（sisi）</strong>吉凶、開採石板建造聚落與<strong>排灣三寶</strong>，最終籌辦<strong>五年祭（Maljeveq）刺福球</strong>！
+        </p>
+
+        <div class="student-login-box">
+          <div style="font-weight:900;color:#f6c945;margin-bottom:6px">🎓 學生個別登入（選擇個人弱點來練習）</div>
+          <div class="student-login-row">
+            <input type="text" id="student-id-input" class="dq-input" placeholder="輸入學號／座號（例：502、503...）" />
+            <button class="dq-btn primary" id="btn-student-login">查詢我的弱點</button>
+          </div>
+          <div id="student-login-msg" class="student-msg"></div>
+
+          <div id="student-weakness-picker" class="weakness-picker hidden">
+            <div class="weakness-picker-head">
+              <span id="picker-summary">請勾選要練習的弱點單元：</span>
+              <div class="weakness-picker-tools">
+                <button type="button" class="chip-btn" id="btn-title-select-all">全選</button>
+                <button type="button" class="chip-btn" id="btn-title-select-todo">只選未完成</button>
+                <button type="button" class="chip-btn" id="btn-title-select-none">清空</button>
+              </div>
+            </div>
+            <div id="title-weakness-list" class="weakness-checklist"></div>
+          </div>
+        </div>
+
+        <div class="title-settings">
+          <label>
+            <span>練習題庫科目：</span>
+            <select id="start-subject">
+              <option value="weakness">🎯 個人弱點特訓（考古題系統）</option>
+              <option value="all">🌟 綜合挑戰（全科混合）</option>
+              <option value="math">🔢 數學運算與邏輯</option>
+              <option value="english">🔤 英文單字與片語</option>
+              <option value="chinese">📜 國語成語與文學</option>
+              <option value="science">🔬 自然科學常識</option>
+              <option value="geography">🌍 世界地理與歷史</option>
+            </select>
+          </label>
+          <label>
+            <span>題目難度：</span>
+            <select id="start-difficulty">
+              <option value="beginner" selected>🌱 初級（基礎觀念）</option>
+              <option value="intermediate">⚔️ 中級（標準練習）</option>
+              <option value="advanced">🔥 高級（進階挑戰）</option>
+              <option value="literacy">📖 素養題（生活應用）</option>
+              <option value="auto">🧭 隨探索區域自動調整</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="title-actions">
+          <button class="dq-btn primary hidden" id="btn-start-student">⚔️ 開始弱點冒險</button>
+          <button class="dq-btn" id="btn-new-game">👤 訪客模式一鍵開玩</button>
+          <button class="dq-btn hidden" id="btn-continue-game">📜 繼續上次冒險</button>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:#9db7f5">
+          提示：輸入座號按「查詢我的弱點」即可自由勾選要加強的單元，再按「開始弱點冒險」！
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>

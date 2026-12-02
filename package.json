@@ -6,6 +6,7 @@
   "scripts": {
     "sync-bank": "node scripts/build-exam-bank.mjs --force",
     "prepare-github": "node scripts/prepare-github.mjs",
+    "prepare-static-upload": "node scripts/build-static-upload.mjs",
     "start": "node start-game.mjs",
     "predev": "node scripts/build-exam-bank.mjs",
     "dev": "vite",

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 GitHub上傳專區/
+GitHub靜態網頁直接上傳/
 .DS_Store
 Thumbs.db
 *.log

@@ -45,8 +45,8 @@ function checkExistingGameServer(port) {
         body += chunk.toString();
         if (body.length > 2048) req.destroy();
       });
-      res.on('end', () => resolve(body.includes('麥塊勇者鬥惡龍 3D')));
-      res.on('close', () => resolve(body.includes('麥塊勇者鬥惡龍 3D')));
+      res.on('end', () => resolve(body.includes('望嘉國小學習扶助遊戲系統') || body.includes('麥塊勇者鬥惡龍 3D')));
+      res.on('close', () => resolve(body.includes('望嘉國小學習扶助遊戲系統') || body.includes('麥塊勇者鬥惡龍 3D')));
     });
     req.on('error', () => resolve(false));
     req.on('timeout', () => {
@@ -84,7 +84,7 @@ function listenOn(port) {
   });
   server.once('listening', () => {
     const url = `http://127.0.0.1:${port}/?autostart=1`;
-    console.log(`麥塊勇者鬥惡龍 3D 已啟動：${url}`);
+    console.log(`望嘉國小學習扶助遊戲系統已啟動：${url}`);
     console.log('（請勿關閉此視窗，關閉視窗將停止本地遊戲伺服器）');
     openBrowser(url);
   });
