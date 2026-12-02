@@ -3850,7 +3850,7 @@ ${l.q}`,options:c.map(g=>g.text),correctIndex:d,explanation:l.exp||"請參考題
           </div>`}).join(""),o=this.state.inventory.equips.length===0?'<div style="color:#9db2e8">背包裡目前沒有多餘裝備，去開寶箱或去部落工藝作坊交換吧！</div>':this.state.inventory.equips.map((d,h)=>{const u=We[d],f=[u.atk?`攻+${u.atk}`:"",u.def?`防+${u.def}`:"",u.agi?`速+${u.agi}`:"",u.hp?`HP+${u.hp}`:"",u.mp?`MP+${u.mp}`:""].filter(Boolean).join(" ");return`
                 <div class="list-card">
                   <div class="list-card-info">
-                    <div><strong>${u.name}</strong> <span class="badge">${i[u.slot]}</span></div>
+                    <div class="list-card-head"><strong>${u.name}</strong> <span class="badge">${i[u.slot]}</span></div>
                     <div class="list-card-sub">${f} · ${u.desc}</div>
                   </div>
                   <button class="dq-btn" data-equip-idx="${h}">裝備</button>
@@ -3895,14 +3895,14 @@ ${l.q}`,options:c.map(g=>g.text),correctIndex:d,explanation:l.exp||"請參考題
     `,d=>{d.querySelectorAll("[data-m-idx]").forEach(h=>{h.onclick=()=>this.openPartyModal(Number(h.dataset.mIdx))}),d.querySelectorAll("[data-equip-idx]").forEach(h=>{h.onclick=()=>{const u=Number(h.dataset.equipIdx),f=this.state.inventory.equips[u],g=We[f];if(!g)return;this.state.inventory.equips.splice(u,1);const _=e.equipment[g.slot];_&&this.state.inventory.equips.push(_),e.equipment[g.slot]=f,this.onEquipmentChanged(),te(`✅ ${e.name} 裝備了【${g.name}】！`),this.openPartyModal(t)}}),d.querySelectorAll("[data-unequip]").forEach(h=>{h.onclick=()=>{const u=h.dataset.unequip,f=e.equipment[u];f&&(this.state.inventory.equips.push(f),e.equipment[u]=null,this.onEquipmentChanged()),this.openPartyModal(t)}}),d.querySelectorAll("[data-use-item]").forEach(h=>{h.onclick=()=>{const u=h.dataset.useItem,f=$n[u];if(!(!f||(this.state.inventory.items[u]||0)<=0)){if(f.type==="heal_hp"){if(e.hp>=n.maxHp)return te("HP 已經是滿的了！");e.hp=Math.min(n.maxHp,e.hp+f.power)}else if(f.type==="heal_mp"){if(e.mp>=n.maxMp)return te("MP 已經是滿的了！");e.mp=Math.min(n.maxMp,e.mp+f.power)}this.state.inventory.items[u]--,Et.heal(),this.openPartyModal(t)}}})})}openShopModal(){const t=["copper_sword","steel_sword","flame_sword","holy_staff","sage_staff","rain_cloak","leather_armor","chain_mail","slate_scale_mail","iron_shield","magic_shield","wind_ring","water_pearl","life_amulet"],e=["herb","high_herb","magic_water","bomb_rock","soapberry_bead"],n=t.map(r=>{const a=We[r],o=[a.atk?`攻+${a.atk}`:"",a.def?`防+${a.def}`:"",a.agi?`速+${a.agi}`:"",a.hp?`HP+${a.hp}`:"",a.mp?`MP+${a.mp}`:""].filter(Boolean).join(" ");return`
           <div class="list-card">
             <div class="list-card-info">
-              <div><strong>${a.name}</strong> <span style="color:#ffd76b">${a.price} 貝幣</span></div>
+              <div class="list-card-head"><strong>${a.name}</strong> <span class="nowrap-chip" style="color:#ffd76b">${a.price} 貝幣</span></div>
               <div class="list-card-sub">${o} · ${a.desc}</div>
             </div>
             <button class="dq-btn" data-buy-eq="${r}" ${this.state.gold<a.price?"disabled":""}>交換</button>
           </div>`}).join(""),i=e.map(r=>{const a=$n[r];return`
           <div class="list-card">
             <div class="list-card-info">
-              <div><strong>${a.name}</strong> <span style="color:#ffd76b">${a.price} 貝幣</span>（持有 ${this.state.inventory.items[r]||0}）</div>
+              <div class="list-card-head"><strong>${a.name}</strong> <span class="nowrap-chip" style="color:#ffd76b">${a.price} 貝幣</span> <span class="nowrap-chip" style="font-size:12px;color:#bdd0ff">（持有 ${this.state.inventory.items[r]||0}）</span></div>
               <div class="list-card-sub">${a.desc}</div>
             </div>
             <button class="dq-btn" data-buy-item="${r}" ${this.state.gold<a.price?"disabled":""}>交換</button>
@@ -3934,17 +3934,17 @@ ${l.q}`,options:c.map(g=>g.text),correctIndex:d,explanation:l.exp||"請參考題
         <button class="dq-btn" id="btn-inn-divine">🔮 免費靈占祈福（解除凶兆）</button>
         <button class="dq-btn" data-close-modal>下次再來</button>
       </div>
-    `,t=>{t.querySelector("#btn-inn-rest").onclick=()=>{if(!(this.state.gold<15)){this.state.gold-=15,this.state.sisiOmen="good";for(const e of this.state.party){const n=pe(e);e.hp=n.maxHp,e.mp=n.maxMp}Et.heal(),this.onSave(),te("✨ 全隊體力全滿、獲得「吉兆庇佑」，進度已保存！"),this.close()}},t.querySelector("#btn-inn-divine").onclick=()=>{this.state.sisiOmen="good",Et.spell(),te("🔮 女巫師 Pulingaw 以無患子神珠祝禱：出獵運勢轉為大吉！"),this.close()}})}openTribeModal(){const t=this.state.resources||{slate:0,wood:0,millet:0,meat:0},e=this.state.tribe||{buildings:[],reputation:10,morale:60,festivalWon:!1},n=["rain_cloak","bronze_dagger","ancient_pottery","glass_beads"],i=e.festivalWon?2:e.buildings.length>=2||e.reputation>=35?1:0,r=Lp[i],a=h=>(!h.slate||t.slate>=h.slate)&&(!h.wood||t.wood>=h.wood)&&(!h.millet||t.millet>=h.millet)&&(!h.meat||t.meat>=h.meat)&&(!h.gold||this.state.gold>=h.gold),o=h=>{h.slate&&(t.slate-=h.slate),h.wood&&(t.wood-=h.wood),h.millet&&(t.millet-=h.millet),h.meat&&(t.meat-=h.meat),h.gold&&(this.state.gold-=h.gold)},l=h=>[h.slate?`🪨頁岩×${h.slate}`:"",h.wood?`🎍竹木×${h.wood}`:"",h.millet?`🌾小米×${h.millet}`:"",h.meat?`🍖獸肉×${h.meat}`:"",h.gold?`🐚貝幣×${h.gold}`:""].filter(Boolean).join(" "),c=Object.values(wo).map(h=>{const u=e.buildings.includes(h.id),f=!u&&a(h.cost);return`
+    `,t=>{t.querySelector("#btn-inn-rest").onclick=()=>{if(!(this.state.gold<15)){this.state.gold-=15,this.state.sisiOmen="good";for(const e of this.state.party){const n=pe(e);e.hp=n.maxHp,e.mp=n.maxMp}Et.heal(),this.onSave(),te("✨ 全隊體力全滿、獲得「吉兆庇佑」，進度已保存！"),this.close()}},t.querySelector("#btn-inn-divine").onclick=()=>{this.state.sisiOmen="good",Et.spell(),te("🔮 女巫師 Pulingaw 以無患子神珠祝禱：出獵運勢轉為大吉！"),this.close()}})}openTribeModal(){const t=this.state.resources||{slate:0,wood:0,millet:0,meat:0},e=this.state.tribe||{buildings:[],reputation:10,morale:60,festivalWon:!1},n=["rain_cloak","bronze_dagger","ancient_pottery","glass_beads"],i=e.festivalWon?2:e.buildings.length>=2||e.reputation>=35?1:0,r=Lp[i],a=h=>(!h.slate||t.slate>=h.slate)&&(!h.wood||t.wood>=h.wood)&&(!h.millet||t.millet>=h.millet)&&(!h.meat||t.meat>=h.meat)&&(!h.gold||this.state.gold>=h.gold),o=h=>{h.slate&&(t.slate-=h.slate),h.wood&&(t.wood-=h.wood),h.millet&&(t.millet-=h.millet),h.meat&&(t.meat-=h.meat),h.gold&&(this.state.gold-=h.gold)},l=h=>[h.slate?`<span class="badge">🪨 頁岩×${h.slate}</span>`:"",h.wood?`<span class="badge">🎍 竹木×${h.wood}</span>`:"",h.millet?`<span class="badge">🌾 小米×${h.millet}</span>`:"",h.meat?`<span class="badge">🍖 獸肉×${h.meat}</span>`:"",h.gold?`<span class="badge">🐚 貝幣×${h.gold}</span>`:""].filter(Boolean).join(" "),c=Object.values(wo).map(h=>{const u=e.buildings.includes(h.id),f=!u&&a(h.cost);return`
           <div class="list-card" style="${u?"border-color:#4be384":""}">
             <div class="list-card-info">
-              <div class="list-card-head"><strong>${h.name}</strong> ${u?'<span class="badge">✓ 已竣工</span>':`<span class="badge">${l(h.cost)}</span>`}</div>
+              <div class="list-card-head"><strong>${h.name}</strong> ${u?'<span class="badge">✓ 已竣工</span>':l(h.cost)}</div>
               <div class="list-card-sub">${h.desc}</div>
             </div>
             ${u?'<span style="color:#4be384;font-weight:900;white-space:nowrap">已建成</span>':`<button class="dq-btn primary" data-build-id="${h.id}" ${f?"":"disabled"}>建造</button>`}
           </div>`}).join(""),d=n.map(h=>{const u=We[h],f=a(u.craftCost||{});return`
           <div class="list-card">
             <div class="list-card-info">
-              <div class="list-card-head"><strong>${u.name}</strong> <span class="badge">${l(u.craftCost||{})}</span></div>
+              <div class="list-card-head"><strong>${u.name}</strong> ${l(u.craftCost||{})}</div>
               <div class="list-card-sub">${u.desc}</div>
             </div>
             <button class="dq-btn" data-craft-id="${h}" ${f?"":"disabled"}>鍛造</button>
@@ -3958,12 +3958,12 @@ ${l.q}`,options:c.map(g=>g.text),correctIndex:d,explanation:l.exp||"請參考題
         <div style="color:#f6c945;font-weight:900">📜 ${r.title}</div>
         <div style="font-size:13px;color:#dbe7ff;margin:4px 0 8px">${r.summary}</div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px">
-          <span>🪨 頁岩: <strong>${t.slate}</strong></span>
-          <span>🎍 竹木: <strong>${t.wood}</strong></span>
-          <span>🌾 小米: <strong>${t.millet}</strong></span>
-          <span>🍖 獸肉: <strong>${t.meat}</strong></span>
-          <span>🏅 威望: <strong>${e.reputation}</strong></span>
-          <span>❤️ 民心: <strong>${e.morale}%</strong></span>
+          <span class="nowrap-chip">🪨 頁岩: <strong>${t.slate}</strong></span>
+          <span class="nowrap-chip">🎍 竹木: <strong>${t.wood}</strong></span>
+          <span class="nowrap-chip">🌾 小米: <strong>${t.millet}</strong></span>
+          <span class="nowrap-chip">🍖 獸肉: <strong>${t.meat}</strong></span>
+          <span class="nowrap-chip">🏅 威望: <strong>${e.reputation}</strong></span>
+          <span class="nowrap-chip">❤️ 民心: <strong>${e.morale}%</strong></span>
         </div>
       </div>
 
@@ -3978,14 +3978,14 @@ ${l.q}`,options:c.map(g=>g.text),correctIndex:d,explanation:l.exp||"請參考題
             ${d}
             <div class="list-card">
               <div class="list-card-info">
-                <div class="list-card-head"><strong>🍖 與族人分享獵物</strong> <span class="badge">🍖獸肉×2</span></div>
+                <div class="list-card-head"><strong>🍖 與族人分享獵物</strong> <span class="badge">🍖 獸肉×2</span></div>
                 <div class="list-card-sub">貴族的責任！分享獸肉給老人與弱小，提升民心 +15% 與威望 +10。</div>
               </div>
               <button class="dq-btn" id="btn-share-meat" ${t.meat>=2?"":"disabled"}>分享</button>
             </div>
             <div class="list-card" style="border-color:#f6c945">
               <div class="list-card-info">
-                <div class="list-card-head"><strong>🎋 舉辦五年祭「刺福球」盛典</strong> <span class="badge">🌾小米×2（或隨時預演）</span></div>
+                <div class="list-card-head"><strong>🎋 舉辦五年祭「刺福球」盛典</strong> <span class="badge">🌾 小米×2</span> <span class="badge">可隨時預演</span></div>
                 <div class="list-card-sub">透過刺中神聖藤球，祈求豐收、勇士神力與頭目庇佑！</div>
               </div>
               <button class="dq-btn primary" id="btn-start-maljeveq">開始刺福球</button>
@@ -4012,7 +4012,7 @@ ${l.q}`,options:c.map(g=>g.text),correctIndex:d,explanation:l.exp||"請參考題
     `,t=>{const n=t.querySelector("#maljeveq-canvas").getContext("2d"),i=t.querySelector("#maljeveq-result"),r=t.querySelector("#btn-pole-strike"),a=[{label:"🟡 頭目球",color:"#ffd93d",key:"chieftain",r:16},{label:"🔴 勇士球",color:"#ff5252",key:"warrior",r:18},{label:"🟢 豐收球",color:"#4be384",key:"harvest",r:20}];let o=0,l=0,c=!1,d=0;const h=()=>{cancelAnimationFrame(d),window.removeEventListener("keydown",f)},u=()=>{if(c)return;c=!0,h(),r.disabled=!0;const m=a[o],p=260+Math.sin(l*2.8)*190;if(Math.abs(p-260)<=36){Et.levelUp();const S=this.state.tribe;if(S.festivalWon=!0,S.reputation+=50,S.morale=100,m.key==="chieftain"){this.state.festivalBlessing="chieftain";for(const M of this.state.party){const D=pe(M);M.hp=D.maxHp,M.mp=D.maxMp}i.innerHTML=`<span style="color:#ffd93d">🎉 精準刺中【${m.label}】！全隊體力靈力全滿、攻擊威力永久提升 +18%！</span>`}else m.key==="warrior"?(this.state.festivalBlessing="warrior",i.innerHTML=`<span style="color:#ff7878">🔥 成功刺中【${m.label}】！獲得祖靈勇氣庇佑，攻擊威力 +18%！</span>`):(this.state.gold+=220,this.state.resources.millet+=4,this.state.resources.meat+=3,i.innerHTML=`<span style="color:#4be384">🌾 刺中【${m.label}】！部落豐收獲得 220 貝幣、小米×4、獸肉×3！</span>`);te(`🎋 五年祭刺福球成功！獲得【${m.label}】庇佑！`)}else Et.quizWrong(),i.innerHTML='<span style="color:#ff9b9b">💫 長竹竿稍微偏離了藤球！沒關係，可隨時再次舉辦刺福球！</span>',setTimeout(()=>{t.isConnected&&(c=!1,r.disabled=!1,o=(o+1)%a.length,i.textContent="",window.addEventListener("keydown",f),d=requestAnimationFrame(_))},1300)},f=m=>{m.code==="Space"&&(m.preventDefault(),u())};window.addEventListener("keydown",f),r.onclick=u;const g=t.querySelector("[data-close-modal]");g&&(g.onclick=()=>{h(),this.close()});const _=()=>{if(!t.isConnected||c)return;l+=.025,o=Math.floor(l/2.6)%a.length;const m=a[o],p=260+Math.sin(l*2.8)*190,E=85+Math.cos(l*5.6)*20;n.clearRect(0,0,520,240),n.fillStyle="rgba(246, 201, 69, 0.16)",n.fillRect(224,0,72,240),n.strokeStyle="#f6c945",n.strokeRect(224,2,72,236),n.fillStyle="#c29952",n.fillRect(256,125,8,115),n.fillStyle="#fff5cc",n.beginPath(),n.moveTo(260,108),n.lineTo(254,126),n.lineTo(266,126),n.closePath(),n.fill(),n.strokeStyle="rgba(255,255,255,0.35)",n.beginPath(),n.moveTo(260,0),n.lineTo(p,E),n.stroke(),n.fillStyle=m.color,n.beginPath(),n.arc(p,E,m.r,0,Math.PI*2),n.fill(),n.strokeStyle="#fff",n.lineWidth=2,n.stroke(),n.fillStyle="#fff",n.font="bold 14px sans-serif",n.fillText(`目前福球：${m.label}`,14,24),d=requestAnimationFrame(_)};d=requestAnimationFrame(_)})}openWorldMapModal(t){const e=Object.entries(this.world.biomeCenters).map(([n,i])=>{const r=Ze[n];return`
           <div class="list-card">
             <div class="list-card-info">
-              <div><strong>${r.name}</strong> <span class="badge">${r.levelRange}</span></div>
+              <div class="list-card-head"><strong>${r.name}</strong> <span class="badge">${r.levelRange}</span></div>
               <div class="list-card-sub">座標 (${i.x}, ${i.z})</div>
             </div>
             <button class="dq-btn" data-warp="${n}">傳送</button>
@@ -4024,8 +4024,11 @@ ${l.q}`,options:c.map(g=>g.text),correctIndex:d,explanation:l.exp||"請參考題
       <div class="grid-2">
         <div style="text-align:center">
           <canvas id="big-map-canvas" width="300" height="300" style="border:2px solid #8cb2ff;border-radius:6px"></canvas>
-          <div style="font-size:12px;color:#bdd0ff;margin-top:6px">
-            ⬜ 你的位置　🟨 未開寶箱　🟪 未招募夥伴　🟥 BOSS 魔王
+          <div style="font-size:12px;color:#bdd0ff;margin-top:6px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px">
+            <span class="nowrap-chip">⬜ 你的位置</span>
+            <span class="nowrap-chip">🟨 未開寶箱</span>
+            <span class="nowrap-chip">🟪 未招募夥伴</span>
+            <span class="nowrap-chip">🟥 BOSS 魔王</span>
           </div>
         </div>
         <div class="modal-scroll-list" style="max-height:330px">
