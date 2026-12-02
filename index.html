@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <title>麥塊勇者鬥惡龍 3D — 知識冒險與回合制RPG</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,8 +65,20 @@
           <button class="dq-btn" id="btn-menu-map">🗺️ 世界地圖 (M)</button>
           <button class="dq-btn" id="btn-menu-quiz">📚 題庫設定 (Q)</button>
           <button class="dq-btn" id="btn-toggle-cam">🎥 視角 (V)</button>
+          <button class="dq-btn" id="btn-toggle-touch">🕹️ 觸控搖桿</button>
           <button class="dq-btn" id="btn-toggle-sound">🔊 音效</button>
           <button class="dq-btn" id="btn-save-game">💾 存檔</button>
+        </div>
+
+        <!-- Tablet / Touch Controls -->
+        <div id="touch-controls" class="hidden">
+          <div id="touch-joystick">
+            <div id="touch-joystick-knob"></div>
+          </div>
+          <div id="touch-actions">
+            <button class="touch-act-btn hidden" id="btn-touch-interact">💬 互動</button>
+            <button class="touch-act-btn jump" id="btn-touch-jump">⬆️ 跳躍</button>
+          </div>
         </div>
 
         <div id="controls-hint" class="dq-box">
