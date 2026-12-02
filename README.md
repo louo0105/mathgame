@@ -1,25 +1,25 @@
-# ⚔️ 望嘉國小學習扶助遊戲系統（3D 方塊冒險 × 弱點強化 RPG）
+# ⛰️ 望嘉國小學習扶助遊戲系統（《聖山之裔：大武山紀元 / Kavulungan》× 個人弱點練習 RPG）
 
-結合 **Minecraft 風格 3D 方塊世界** 與 **傳統勇者鬥惡龍指令式回合制戰鬥** 的學習冒險遊戲，並已整合「個別化學習扶助考古題練習系統（AI 版）」雲端與本地題庫！
+結合 **3D 開放探索世界** 與 **傳統指令式回合制戰鬥** 的原住民族文化學習冒險遊戲，以《大武山始祖起源與大洪水》神話為核心，並整合「個別化學習扶助考古題練習系統（AI 版）」雲端與本地題庫！
 
 ## ✨ 遊戲特色
-- **多元 3D 方塊地理環境**：王都阿雷夫（城鎮）、希望草原、熱砂荒漠（綠洲／金字塔）、古代石窟迷宮、珊瑚海淵（水下游泳與氧氣系統）、極寒冰峰與灼熱火山絕境。
-- **指令式回合制戰鬥**：支援攻擊、防禦、特技、咒文、道具與逃跑，依角色與魔物速度（AGI）結算行動順序。
-- **裝備與夥伴收集**：18 個隱藏寶箱與商店系統，可穿戴武器／防具／盾牌／飾品（3D 外觀即時同步），並招募艾莉娜、雷歐、賽琳娜 3 位夥伴並肩作戰。
+- **排灣族神話與大武山地理**：舊古樓／Giring 石板聚落、迷霧古林、大武山南麓旱坡、古代祖靈石窟、白鷺與望嘉溪谷（瓦魯斯溪）、聖山之巔（Kavulungan）與紅眼禁地。
+- **部落建設與傳統文化**：採集黑灰頁岩、竹木、小米與狩獵物資，建造石板屋、小米穀倉、集會所與頭目祖靈柱；體驗占卜鳥（sisi）吉凶、巫師（Pulingaw）祈福與五年祭（Maljeveq）「刺福球」盛典。
+- **排灣族造型與山林生態**：全角色皆具備排灣族傳統服飾、頭飾與琉璃珠細節，並與奇靈聖犬、莎卡努、卡勒斯、姆娃並肩作戰，對抗山豬、山羌、水鹿、長鬃山羊、百步蛇、巨蝦、巨蟹與雲豹。
 - **學生個別登入與弱點特訓**：
-  - 輸入學號／座號登入後，自動載入該生在考古題系統中的個人弱點知識節點（支援 216 個節點、8,865 題）。
-  - 可選擇「全部弱點自動輪流」或「鎖定單一弱點節點」練習，同一弱點每完成 5 題即自動同步戰績回雲端資料庫。
-  - 每位學生擁有獨立的冒險存檔進度。
+  - 輸入學號／座號登入後，自動載入該生在考古題系統中的個人弱點知識節點。
+  - 可多選或鎖定弱點單元練習，答題不限時（∞），每完成 5 題即自動同步戰績回雲端資料庫。
 
 ---
 
 ## 🎮 操作說明
-- `W / A / S / D`：移動（按住 `Shift` 衝刺）
-- `空白鍵`：跳躍（水下時為上浮）
+- `W / A / S / D`：移動（按住 `Shift` 衝刺；平板支援左側虛擬搖桿）
+- `空白鍵`：跳躍（溪谷深水區為上浮）
 - `滑鼠拖曳` 或 `← / →`：旋轉視角
-- `E`：對話、開寶箱、挑戰 BOSS
+- `E`：對話、開寶箱、採集頁岩／竹木／小米、挑戰頭目
+- `B`：開啟大武山部落建設、排灣三寶工藝與五年祭刺福球
 - `I`：開啟隊伍狀態、裝備與道具
-- `M`：世界地圖與魯拉傳送水晶
+- `M`：世界地圖與祖靈傳送陣
 - `Q`：切換學生帳號、鎖定弱點單元與調整難度
 - `V`：切換第一／第三人稱視角
 
@@ -36,25 +36,14 @@
 
 ---
 
-## 🌐 上傳至 GitHub 與自動部署（GitHub Pages）
+## 🌐 上傳至 GitHub 與啟用 GitHub Pages
 
-本專案已內建 `.gitignore`、`vite.config.js`（相對路徑 `base: './'`）與 `.github/workflows/deploy.yml`：
+只要上傳唯一的 **`GitHub上傳專區/`** 資料夾內容即可（無子資料夾、已編譯完成，網頁拖曳與 git 上傳皆適用）：
 
-1. **建立 GitHub Repository**：在 GitHub 新增一個公開（或私人）Repository（建議不要勾選 Add README，保持空倉）。
-2. **上傳檔案**（任選一種方式）：
-   - **方式 A（GitHub Desktop 或 Git CLI）**：
-     ```bash
-     git init
-     git add .
-     git commit -m "Initial commit: Minecraft Dragon Quest 3D"
-     git branch -M main
-     git remote add origin https://github.com/<你的帳號>/<倉庫名稱>.git
-     git push -u origin main
-     ```
-   - **方式 B（網頁直接上傳）**：
-     - 到 GitHub 新建的 Repository 頁面點選 **uploading an existing file**。
-     - **不要上傳 `node_modules` 與 `dist`**（上傳 `index.html`、`package.json`、`package-lock.json`、`vite.config.js`、`start-game.mjs`、`開始遊戲.bat`、`.gitignore`、`.gitattributes`、`.github/`、`public/`、`scripts/`、`src/`）。
+1. **建立 GitHub Repository**：在 GitHub 新增一個公開 Repository。
+2. **上傳檔案**：
+   - 點選 **Add file → Upload files**，打開本機的 **`GitHub上傳專區/`**，按 `Ctrl + A` 全選裡面的所有檔案（`.nojekyll`、`README.md`、`exam-bank.json`、`game.css`、`game.js`、`index.html`）直接拖曳上傳並按下 **Commit changes**。
 3. **啟用 GitHub Pages**：
-   - 進入 GitHub Repository 的 **Settings → Pages**。
-   - **Build and deployment → Source** 選擇 **GitHub Actions**。
-   - 推送後 GitHub Actions 會自動執行 `npm ci && npm run build` 並發布線上遊戲網址（`https://<你的帳號>.github.io/<倉庫名稱>/`），學生只需打開網址即可直接使用！
+   - 進入 Repository 的 **Settings → Pages**。
+   - **Build and deployment → Source** 選擇 **Deploy from a branch**。
+   - **Branch** 選擇 **`main`** 與 **`/ (root)`** 後按 **Save**，等待約 1 分鐘即可透過 `https://<你的帳號>.github.io/<倉庫名稱>/` 開始遊玩！
