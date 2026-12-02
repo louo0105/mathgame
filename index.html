@@ -63,7 +63,7 @@
         <div id="hud-bottom-bar">
           <button class="dq-btn" id="btn-menu-party">🎒 裝備與夥伴 (I)</button>
           <button class="dq-btn" id="btn-menu-map">🗺️ 世界地圖 (M)</button>
-          <button class="dq-btn" id="btn-menu-quiz">📚 題庫設定 (Q)</button>
+          <button class="dq-btn" id="btn-menu-quiz">🎯 選擇弱點 (Q)</button>
           <button class="dq-btn" id="btn-toggle-cam">🎥 視角 (V)</button>
           <button class="dq-btn" id="btn-toggle-touch">🕹️ 觸控搖桿</button>
           <button class="dq-btn" id="btn-toggle-sound">🔊 音效</button>
@@ -124,9 +124,9 @@
           <div class="quiz-header">
             <span id="quiz-badge" class="badge">數學</span>
             <span id="quiz-action-label">🔥 詠唱：火焰斬</span>
-            <span id="quiz-timer-text">15s</span>
+            <span id="quiz-timer-text" style="color:#4be384">∞ 不限時</span>
           </div>
-          <div class="quiz-timer-track"><div id="quiz-timer-fill"></div></div>
+          <div class="quiz-timer-track hidden"><div id="quiz-timer-fill"></div></div>
           <div id="quiz-question">題目載入中...</div>
           <div id="quiz-options"></div>
           <div id="quiz-feedback" class="hidden"></div>
@@ -149,13 +149,24 @@
           </p>
 
           <div class="student-login-box">
-            <div style="font-weight:900;color:#f6c945;margin-bottom:6px">🎓 學生個別登入（串接考古題弱點分析系統）</div>
+            <div style="font-weight:900;color:#f6c945;margin-bottom:6px">🎓 學生個別登入（選擇個人弱點來練習）</div>
             <div class="student-login-row">
               <input type="text" id="student-id-input" class="dq-input" placeholder="輸入學號／座號（例：502、503...）" />
-              <button class="dq-btn primary" id="btn-student-login">登入並開始</button>
+              <button class="dq-btn primary" id="btn-student-login">查詢我的弱點</button>
             </div>
-            <div id="student-quick-chips" class="quick-chips"></div>
             <div id="student-login-msg" class="student-msg"></div>
+
+            <div id="student-weakness-picker" class="weakness-picker hidden">
+              <div class="weakness-picker-head">
+                <span id="picker-summary">請勾選要練習的弱點單元：</span>
+                <div class="weakness-picker-tools">
+                  <button type="button" class="chip-btn" id="btn-title-select-all">全選</button>
+                  <button type="button" class="chip-btn" id="btn-title-select-todo">只選未完成</button>
+                  <button type="button" class="chip-btn" id="btn-title-select-none">清空</button>
+                </div>
+              </div>
+              <div id="title-weakness-list" class="weakness-checklist"></div>
+            </div>
           </div>
 
           <div class="title-settings">
@@ -184,11 +195,12 @@
           </div>
 
           <div class="title-actions">
+            <button class="dq-btn primary hidden" id="btn-start-student">⚔️ 開始弱點冒險</button>
             <button class="dq-btn" id="btn-new-game">👤 訪客模式一鍵開玩</button>
             <button class="dq-btn hidden" id="btn-continue-game">📜 繼續上次冒險</button>
           </div>
           <div style="margin-top:10px;font-size:12px;color:#9db7f5">
-            提示：輸入座號按 <kbd>Enter</kbd> 直接登入個人弱點冒險，或按 <kbd>空白鍵</kbd> 以訪客身分一鍵開玩
+            提示：輸入座號按「查詢我的弱點」即可自由勾選要加強的單元，再按「開始弱點冒險」！
           </div>
         </div>
       </div>
